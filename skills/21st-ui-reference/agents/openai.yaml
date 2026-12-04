@@ -1,0 +1,4 @@
+interface:
+  display_name: "21st UI Reference"
+  short_description: "Research UI references on 21st before building"
+  default_prompt: "Use st-ui-reference to find and compare 21st references before designing this interface."
