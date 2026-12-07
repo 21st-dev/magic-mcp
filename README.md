@@ -67,7 +67,7 @@ This repository is also packaged as an agent plugin: the 21st MCP server plus ni
 
 ```bash
 # Claude Code
-claude plugin marketplace add 21st-dev/magic-mcp   # then: /plugin install 21st
+/plugin install 21st --marketplace 21st-dev/magic-mcp
 
 # Grok Build
 grok plugin marketplace add 21st-dev/magic-mcp && grok plugin install 21st --trust
