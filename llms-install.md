@@ -16,12 +16,13 @@ Or add the HTTP server manually to the client's MCP config:
 {
   "mcpServers": {
     "21st": {
-      "url": "https://21st.dev/api/mcp",
-      "headers": { "x-api-key": "YOUR_21ST_API_KEY" }
+      "url": "https://21st.dev/api/mcp"
     }
   }
 }
 ```
+
+The client opens a 21st.dev sign-in page on first use (OAuth). If your client has no OAuth support, add `"headers": { "x-api-key": "YOUR_21ST_API_KEY" }` to the entry instead.
 
 For clients that only support stdio servers, the compatibility proxy works:
 

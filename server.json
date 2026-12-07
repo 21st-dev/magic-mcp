@@ -3,8 +3,14 @@
   "name": "dev.21st/mcp",
   "title": "21st.dev",
   "description": "Find UI components and themes, retrieve code, and generate with hosted 21st AI when enabled.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "websiteUrl": "https://21st.dev/mcp",
+  "icons": [
+    {
+      "src": "https://21st.dev/logo-icon.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
@@ -12,8 +18,8 @@
       "headers": [
         {
           "name": "x-api-key",
-          "description": "Your 21st.dev API key from https://21st.dev/settings/api-keys. Authentication is required for discovery and tool calls. Generation tools are listed only when the account has hosted AI access.",
-          "isRequired": true,
+          "description": "Optional. Clients that support OAuth sign in with a 21st.dev account and need no key. Other clients send an API key from https://21st.dev/settings/api-keys. Generation tools are listed only when the account has hosted AI access.",
+          "isRequired": false,
           "isSecret": true
         }
       ]
