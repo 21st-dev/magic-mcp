@@ -32,6 +32,8 @@ Get an API key at [21st.dev/mcp](https://21st.dev/mcp).
 
 The API key is accepted in all the historical forms: positional `API_KEY="..."`, `--API_KEY=...`, `/API_KEY:...`, `-API_KEY ...`, or the `TWENTY_FIRST_API_KEY` / `API_KEY_21ST` environment variables.
 
+A key passed on the command line is redacted from the process table at start-up. On Linux the command line is readable by every local user before that, so prefer `TWENTY_FIRST_API_KEY` or `API_KEY_21ST` for new configs.
+
 ## AI access
 
 Builder component access does not enable hosted 21st AI. The server lists
