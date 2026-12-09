@@ -1,0 +1,4 @@
+interface:
+  display_name: "21st Design Sync"
+  short_description: "Publish this project's design tokens as a 21st theme"
+  default_prompt: "Use $21st-design-sync to publish this project's design as a 21st theme."
