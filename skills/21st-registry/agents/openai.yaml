@@ -1,0 +1,4 @@
+interface:
+  display_name: "21st Publish"
+  short_description: "Publish and manage your components on 21st"
+  default_prompt: "Use $21st-registry to publish this component to 21st."

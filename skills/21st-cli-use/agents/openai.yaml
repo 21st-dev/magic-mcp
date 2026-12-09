@@ -1,0 +1,4 @@
+interface:
+  display_name: "21st Find & Install"
+  short_description: "Find a 21st component, theme or template and get its code"
+  default_prompt: "Use $21st-cli-use to find a pricing section on 21st and add it to this project."

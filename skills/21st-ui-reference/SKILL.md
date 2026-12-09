@@ -39,18 +39,25 @@ taste. Look first, build second, and say what you used.
    `dashboard`) to keep one style or kind, `sort: popular` to put the most
    used matches first, or `similar_to` with a result's id to get more
    components like the one you liked.
-6. Write down what the good references agree on: layout, order of sections,
+6. For a landing page or a marketing section (hero, pricing, features, FAQ,
+   logos, testimonials, CTA, navigation, footer), also look at how real
+   products built it when the MCP lists `search_sites`. It returns sections
+   captured from live product sites, each with a screenshot and a live
+   preview; `get_site_section` returns that section's React code. Use them as
+   references like any other result: structure and behavior, never the other
+   company's brand, copy or logo.
+7. Write down what the good references agree on: layout, order of sections,
    which elements are present, density, where color is used and where it is
    not. A pattern that three or more references share is evidence. A pattern
    only one has is a single opinion.
-7. Build in the project's own fonts, colors, tokens and primitives. Take
+8. Build in the project's own fonts, colors, tokens and primitives. Take
    structure and behavior from the references, never their visual style. Do not
    add a font, palette or decorative pattern that the references and the
    project both lack.
-8. Retrieve code only for a result you will actually use (`21st get`, MCP
+9. Retrieve code only for a result you will actually use (`21st get`, MCP
    `get_component`; this is the metered step), then adapt it to the project's
    stack instead of pasting it unchanged.
-9. Tell the user which references shaped the result, each as a link to its
+10. Tell the user which references shaped the result, each as a link to its
    21st `url`, and say what you took from each one.
 
 ## Rules
