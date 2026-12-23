@@ -1,0 +1,4 @@
+interface:
+  display_name: "21st"
+  short_description: "Find, show and check UI with 21st"
+  default_prompt: "Find a pricing section on 21st, show me a few options, and add the one I pick to this project."

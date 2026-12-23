@@ -13,7 +13,7 @@ description: >-
   компонент или драфт", "add this to my 21st profile/bento", "update my
   profile page", "обнови мой профиль на 21st", "добавь блок в бенто", "add
   controls/knobs to my demo", "сделай демо с контролами".
-  For finding and installing existing items use `21st-cli-use`; for turning a
+  For finding and installing existing items use `21st`; for turning a
   project's design tokens into a theme use `21st-design-sync`.
 ---
 
@@ -30,7 +30,10 @@ already published, all through the unified `21st` CLI (`@21st-dev/cli`).
    real API key from **https://21st.dev/settings/api-keys**, passed via
    `--api-key`, `TWENTYFIRST_TOKEN`, or `API_KEY_21ST`.
 2. The CLI is the unified `@21st-dev/cli` (bin `21st`). Don't reinvent — use it.
-3. **Search before publishing** (`21st search "<query>"`) so you don't add a
+   From an MCP-only host, the publishing and profile tools are hidden behind
+   `more`: `more {query: "publish"}` lists them with their input schemas, and
+   `more {tool: "<name>", arguments: {...}}` calls one.
+3. **Search before publishing** (`21st find "<query>"`, MCP `find`) so you don't add a
    duplicate to the library.
 
 ---

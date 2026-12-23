@@ -29,10 +29,12 @@ draft. Keep claims grounded in the product. Respect project instructions and
 any restriction on browser or computer use. Reuse the user's running app;
 start a server only when authorized.
 
-Inspect the available `video_*` tools before starting. If they are absent,
-report that this connection does not offer video authoring. Use the existing
-`21st-cli-use` skill for finding and installing React components; video blocks
-use the separate video catalog.
+Over MCP the `video_*` tools are reached through `more`: `more {query:
+"video"}` lists them with their input schemas, and `more {tool:
+"video_create_project", arguments: {...}}` calls one. If no video tools
+come back, report that this connection does not offer video authoring. Use the
+`21st` skill (`find`) for React components; video blocks use the separate video
+catalog.
 
 ## Create and open the project
 

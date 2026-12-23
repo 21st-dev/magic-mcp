@@ -25,7 +25,8 @@ bookmark, and apply it. Under the hood this is one CLI call:
    `--api-key 21st_sk_…` or the `TWENTYFIRST_TOKEN` / `API_KEY_21ST` env var. If
    the user has no key, point them there — don't try to mint one.
 2. The CLI is the unified `@21st-dev/cli` (bin `21st`). Use `npx @21st-dev/cli`
-   if it isn't installed.
+   if it isn't installed. Without a shell, find the theme publishing tool over
+   MCP with `more {query: "theme"}` and call it with `more {tool, arguments}`.
 3. **Publishing is public and outward-facing.** A published theme is immediately
    `is_public` in the community library (there is no unlisted/private option for
    themes). Confirm with the user before publishing.

@@ -1,6 +1,6 @@
 {
   "name": "21st-dev",
-  "description": "Official 21st.dev plugins: the 21st MCP (component search, install, AI UI generation) and UI skills.",
+  "description": "Official 21st plugins: the 21st MCP server and skills.",
   "owner": {
     "name": "21st.dev",
     "email": "sergey@21st.dev"
@@ -9,7 +9,7 @@
     {
       "name": "21st",
       "source": "./",
-      "description": "Find, build, explore and review UI with nine 21st.dev skills plus the 21st MCP server: component search, code retrieval, and hosted 21st AI when enabled.",
+      "description": "Find real UI components, themes and landing page sections with their code, pick from previews, check UI code against one set of design rules, and draw screens on canvases with the 21st CLI.",
       "category": "design",
       "homepage": "https://21st.dev/mcp",
       "keywords": [

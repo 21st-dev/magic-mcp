@@ -1,7 +1,7 @@
 {
   "name": "21st",
-  "version": "1.1.0",
-  "description": "Find, build, explore and review UI with nine 21st.dev skills plus the 21st MCP server: component search, code retrieval, and hosted 21st AI when enabled.",
+  "version": "1.2.0",
+  "description": "Find real UI components, themes and landing page sections with their code, pick from previews, check UI code against one set of design rules, and draw screens on canvases with the 21st CLI.",
   "author": {
     "name": "21st.dev",
     "email": "sergey@21st.dev"
@@ -22,8 +22,8 @@
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "21st.dev",
-    "shortDescription": "Search 10,000+ React/Tailwind components and generate UI with AI",
+    "displayName": "21st",
+    "shortDescription": "Find UI components with code",
     "category": "Development",
     "brandColor": "#0033FF",
     "composerIcon": "./assets/logo.png"
