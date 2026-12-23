@@ -1,7 +1,7 @@
 {
   "name": "21st",
   "version": "1.2.0",
-  "description": "Find real UI components, themes and landing page sections with their code, pick from previews, check UI code against one set of design rules, and draw screens on canvases with the 21st CLI.",
+  "description": "Give your agent taste. Find real UI components, themes and landing page sections with their code, pick from previews, check UI code against one set of design rules, and draw screens on canvases with the 21st CLI.",
   "author": {
     "name": "21st.dev",
     "email": "sergey@21st.dev"

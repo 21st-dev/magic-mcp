@@ -8,6 +8,8 @@
 
 <h1 align="center">Magic MCP is now the 21st MCP</h1>
 
+<p align="center"><strong>Give your agent taste</strong></p>
+
 <p align="center">
   Your agent finds real interfaces with their code, shows you options
   and checks the UI it wrote.
