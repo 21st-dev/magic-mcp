@@ -59,9 +59,10 @@ MCP setup (`--client`) and design context (`--design-context`) are separate.
 | `find {id}` | `21st get <id>`, `21st theme <id>` | Code for one result: a numeric id is a component, a uuid is a theme, `site/section` is a Sites section. This is the metered step. |
 | `show` | `21st show` | Puts a few options in front of the user and returns the one they pick: a gallery in apps that draw MCP Apps, a pick form where the app supports forms, a numbered list otherwise. Call it with your picks from all your searches, one kind per call: at most two calls a request, one for Sites sections, one for components, themes and templates. Sections of one site share a card. |
 | `check {files}` | `21st check <paths>` | Reviews UI code against one shared rule set. Over MCP pass `{files: [{path, content}]}`; the CLI reads the files itself and runs offline. |
+| `create {title, boards}` | `21st create canvas` | Puts screens you drew on a canvas the user opens, comments on and picks from; `create {id}` reads their answers. Works in web chats too, where nothing is installed. `create {type: "video"}` starts an editable video, and `create {type: "component", prompt}` has 21st AI draft it for AI credits, only when the user asks for 21st AI. |
 | `more {query}` | `21st tools [query]` | Lists other 21st tools that match, with their input schemas. |
 | `more {tool, arguments}` | `21st use <tool> --args '<json>'` | Calls any other tool by name. |
-| `21st-create` tools | `21st create canvas`, `21st create page` | Canvases and pages. These come with `21st setup`, see "Show a design on a canvas". |
+| `21st-create` tools | `21st create canvas`, `21st create page` | The same canvases, and pages, from files on this computer. They come with `21st setup`; when they are connected, draw with them. See "Show a design on a canvas". |
 
 When the 21st MCP tools are connected, use them: they need no install or
 login. Otherwise run the CLI with `npx -y @21st-dev/cli <command>` when `21st`
@@ -189,8 +190,11 @@ When nothing in `find` fits, or the user should see a screen, a flow or a few
 variants before you build, draw them on a 21st canvas. You draw it; 21st keeps
 it at one link the user can open and comment on.
 
-1. Use the `21st-create` tools if they are in this chat, otherwise the `21st`
-   CLI. If neither is here, tell the user that `npx -y @21st-dev/cli@latest
+1. Use the `21st-create` tools if they are in this chat, otherwise the `create`
+   tool of the 21st MCP server, otherwise the `21st` CLI. All three keep the
+   work in the same place, at the same kind of link. Steps 3 and 5 need the
+   local tools or the CLI; without them open the link yourself and look. If
+   none is here, tell the user that `npx -y @21st-dev/cli@latest
    setup` adds canvases and Taste to their coding agents, and run it after
    they say yes. Its tools appear after the app reloads its plugins; until
    then use the CLI it installed, `~/.config/21st/bin/21st`.
@@ -199,7 +203,8 @@ it at one link the user can open and comment on.
 3. Read the guide: `artifact_guide`, or
    `21st create call artifact_guide --args '{"modules":["canvas"]}'`.
 4. Publish the screen as it is now beside two or three variants:
-   `canvas_publish`, or `21st create canvas <manifest.json> --json`. Say which
+   `canvas_publish`, `create {title, boards, variants: true}`, or
+   `21st create canvas <manifest.json> --json`. Say which
    one you recommend and why in a sentence.
 5. Check it with `artifact_check`, or `21st create check <id>`, look at a
    screenshot, fix what is wrong, then give the user the link once.
