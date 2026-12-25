@@ -124,6 +124,13 @@ async function forward(line: string): Promise<void> {
     return;
   }
 
+  // JSON-RPC 2.0 section 4.1: a request is an object or an array of them.
+  // `null`, numbers, strings and booleans parse fine but are not requests.
+  if (msg === null || typeof msg !== "object") {
+    writeOut(rpcError(null, -32600, "Invalid Request"));
+    return;
+  }
+
   const single = !Array.isArray(msg) ? msg : undefined;
   const expectsReply = Array.isArray(msg)
     ? msg.some((m) => m && m.id !== undefined && m.id !== null)
