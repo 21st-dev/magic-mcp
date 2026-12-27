@@ -7,7 +7,7 @@ This guide is for AI agents installing the 21st MCP (formerly "Magic MCP").
 ## Recommended installation
 
 ```bash
-npx @21st-dev/cli@latest init --client <cursor|claude|vscode|windsurf|codex>
+npx -y @21st-dev/cli@latest setup
 ```
 
 Or add the HTTP server manually to the client's MCP config:
@@ -16,12 +16,13 @@ Or add the HTTP server manually to the client's MCP config:
 {
   "mcpServers": {
     "21st": {
-      "url": "https://21st.dev/api/mcp",
-      "headers": { "x-api-key": "YOUR_21ST_API_KEY" }
+      "url": "https://21st.dev/api/mcp"
     }
   }
 }
 ```
+
+The client opens a 21st.dev sign-in page on first use (OAuth). If your client has no OAuth support, add `"headers": { "x-api-key": "YOUR_21ST_API_KEY" }` to the entry instead.
 
 For clients that only support stdio servers, the compatibility proxy works:
 
@@ -43,12 +44,5 @@ Get a key at https://21st.dev/mcp. Old Magic keys (from the retired Magic consol
 
 ## Tool names
 
-Legacy Magic tool names (`21st_magic_component_builder`, `21st_magic_component_inspiration`, `21st_magic_component_refiner`, `logo_search`) are still accepted and translated server-side. The current names are `generate`, `get_inspiration`, `search`, `get_component`, `search_logo`, and more — call `tools/list` for the full set.
-
-## Account capabilities
-
-Tool discovery requires authentication and reflects the account's AI access.
-Check `get_usage.aiGenerationEnabled` before hosted generation. Builder with
-AI off supports component search and retrieval; use your own coding agent to
-adapt that code. Do not retry `ai_subscription_required` through legacy aliases
-or the CLI. Refresh tools or reconnect after enabling AI.
+The main tools are `find`, `show`, `create`, `check` and `more`. Call `tools/list` for the
+list and `more {query}` for the rest. Old Magic tool names are still accepted.

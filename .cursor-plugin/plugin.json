@@ -1,28 +1,31 @@
 {
   "name": "21st",
-  "displayName": "21st.dev",
-  "version": "1.0.1",
-  "description": "Find UI components and themes, retrieve their code, and use hosted 21st AI when enabled.",
+  "displayName": "21st",
+  "version": "1.2.1",
+  "description": "Give your agent taste. Find real UI components, themes and landing page sections with their code, pick from previews, check UI code against one set of design rules, and draw screens on canvases.",
   "author": {
     "name": "21st.dev",
-    "email": "sergey@21st.dev"
+    "email": "support@21st.dev"
   },
   "homepage": "https://21st.dev/mcp",
   "repository": "https://github.com/21st-dev/magic-mcp",
   "license": "ISC",
-  "keywords": ["21st", "21st.dev", "magic-mcp", "ui-components", "react", "tailwind", "shadcn", "ui-generation"],
+  "keywords": [
+    "21st",
+    "21st.dev",
+    "magic-mcp",
+    "ui-components",
+    "react",
+    "tailwind",
+    "shadcn",
+    "ui-generation"
+  ],
   "logo": "assets/logo.png",
-  "skills": ["skills/21st-ui"],
-  "mcpServers": "mcp.json",
-  "variables": {
-    "type": "object",
-    "properties": {
-      "API_KEY_21ST": {
-        "type": "string",
-        "title": "21st.dev API key",
-        "description": "Get a free key at https://21st.dev/mcp (sign in, the key is issued instantly). Free tier includes catalog search and 2 component installs per day; hosted AI requires AI access and credits."
-      }
-    },
-    "required": ["API_KEY_21ST"]
-  }
+  "skills": [
+    "skills/21st",
+    "skills/21st-design-sync",
+    "skills/21st-registry",
+    "skills/21st-video"
+  ],
+  "mcpServers": "mcp.json"
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "21st Video"
+  short_description: "Create and edit product videos with 21st"
+  default_prompt: "Make a launch video for this repo with 21st and open the editable project beside the chat."
