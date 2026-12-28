@@ -89,7 +89,7 @@ The 21st MCP still accepts the legacy Magic tool names and translates them, so a
 | `21st_magic_component_inspiration` | `find` |
 | `logo_search` | `find` with type `logo` (one query per call) |
 
-The builder and refiner names still answer for accounts that have 21st AI. The server also has bookmarks, team libraries, publishing, videos and a UI check. Connect and call `tools/list` to see the main tools, and `more` for the rest.
+The builder and refiner names still answer for accounts that have 21st AI. The server also reads the Taste you saved on 21st.dev, and has bookmarks, team libraries, publishing, videos and a UI check. Connect and call `tools/list` to see the main tools, and `more` for the rest.
 
 ## Install as a plugin
 
