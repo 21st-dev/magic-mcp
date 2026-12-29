@@ -44,5 +44,5 @@ Get a key at https://21st.dev/mcp. Old Magic keys (from the retired Magic consol
 
 ## Tool names
 
-The main tools are `find`, `show`, `create`, `check`, `taste_recall` and `more`. Call `tools/list` for the
+The main tools are `find`, `show`, `create`, `check`, `taste_recall`, `taste_learn` and `more`. Call `tools/list` for the
 list and `more {query}` for the rest. Old Magic tool names are still accepted.
