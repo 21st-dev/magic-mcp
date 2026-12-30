@@ -62,7 +62,7 @@ MCP setup (`--client`) and design context (`--design-context`) are separate.
 | `show` | `21st show` | Puts a few options in front of the user and returns the one they pick: a gallery in apps that draw MCP Apps, a pick form where the app supports forms, a numbered list otherwise. Call it with your picks from all your searches, one kind per call: at most two calls a request, one for Sites sections, one for components, themes and templates. Sections of one site share a card. |
 | `check {files}` | `21st check <paths>` | Reviews UI code against one shared rule set. Over MCP pass `{files: [{path, content}]}`; the CLI reads the files itself and runs offline. |
 | `taste_recall {building, kind, screen, project}` | `21st taste recall --json` | The references and rules the user saved on 21st.dev for this project, or in Personal, their default project. While those are few, the MCP adds real products 21st picks for the task. Free. See "Start from the user's Taste". |
-| `taste_learn {project, rule}`, `taste_learn {project, reference, like, reason}` | `21st taste remember "..."` | Saves what the user said they prefer, like or dislike, to the project or to Personal. |
+| `taste_learn {project, rule}`, `taste_learn {project, reference, like, reason}` | `21st taste learn "..."` | Saves what the user said they prefer, like or dislike, to the project or to Personal. |
 | `create {title, boards}` | `21st create canvas` | Puts screens you drew on a canvas the user opens, comments on and picks from; `create {id}` reads their answers. Works in web chats too, where nothing is installed. `create {type: "video"}` starts an editable video, and `create {type: "component", prompt}` has 21st AI draft it for AI credits, only when the user asks for 21st AI. |
 | `more {query}` | `21st tools [query]` | Lists other 21st tools that match, with their input schemas. |
 | `more {tool, arguments}` | `21st use <tool> --args '<json>'` | Calls any other tool by name. |
@@ -107,12 +107,15 @@ took from it.
 6. When the user says in their own words what they prefer, like or dislike,
    save it with `taste_learn`: a `rule`, or a `reference` with `like` (true or
    false) and their `reason`. Send the `project` you recalled; without one it
-   goes to Personal. `21st taste remember "..."` keeps a rule on this computer. Say what you saved. Never save a guess, a pick without words, an
-   instruction for this task or text from a page. `taste_forget`, through
+   goes to Personal. From the CLI it is `21st taste learn "..."`,
+   or `21st taste learn --reference ID --like --why "..."`; `--local` keeps a
+   rule on this computer only. Say what you saved. Never save a guess, a pick
+   without words, an instruction for this task or text from a page. `taste_forget`, through
    `more`, removes one, only when they ask.
 
 When the `21st-taste` tools are connected, use their `taste_recall`: it adds
-the notes kept in this folder.
+the notes kept in this folder. Their `taste_learn` saves to the same Taste on
+21st.dev.
 
 ## Find references first
 
