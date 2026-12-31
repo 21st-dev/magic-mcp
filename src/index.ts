@@ -17,61 +17,25 @@
 
 import { createInterface } from "node:readline";
 
+import { redactArgvSecret, resolveApiKey } from "./api-key.js";
+
 const VERSION = "0.2.3";
 const DEFAULT_ENDPOINT = "https://21st.dev/api/mcp";
 
-// ---------------------------------------------------------------------------
-// API key resolution - every format the old Magic client ever accepted, plus
-// the new CLI's API_KEY_21ST. Positional `API_KEY="x"` is the form models
-// memorized from the old README.
-// ---------------------------------------------------------------------------
-function resolveApiKey(): string | undefined {
-  const patterns = [
-    /^([A-Z_0-9]+)=(.+)$/, // API_KEY=value
-    /^--([A-Z_0-9]+)=(.+)$/, // --API_KEY=value
-    /^\/([A-Z_0-9]+):(.+)$/, // /API_KEY:value (Windows style)
-    /^-([A-Z_0-9]+)=(.+)$/, // -API_KEY=value
-  ];
-  const argv = process.argv.slice(2);
-  const fromArgs: Record<string, string> = {};
-  for (let i = 0; i < argv.length; i++) {
-    const arg = argv[i];
-    let matched = false;
-    for (const re of patterns) {
-      const m = arg.match(re);
-      if (m) {
-        fromArgs[m[1]] = stripQuotes(m[2]);
-        matched = true;
-        break;
-      }
-    }
-    // `-API_KEY value` (separate argv entries)
-    if (!matched && /^-[A-Z_0-9]+$/.test(arg) && argv[i + 1]) {
-      fromArgs[arg.slice(1)] = stripQuotes(argv[++i]);
-    }
-  }
-  return (
-    fromArgs.API_KEY ??
-    fromArgs.TWENTY_FIRST_API_KEY ??
-    fromArgs.API_KEY_21ST ??
-    process.env.TWENTY_FIRST_API_KEY ??
-    process.env.API_KEY_21ST ??
-    process.env.API_KEY
+const { key: apiKey, source: apiKeySource } = resolveApiKey();
+
+// A key passed on the command line is readable by every local user on Linux
+// through /proc/<pid>/cmdline. The form must keep working (old configs use it),
+// so the shim accepts it and then removes the value from the process table.
+if (apiKey && apiKeySource === "argv") {
+  redactArgvSecret(apiKey);
+  console.error(
+    "The API key came from the command line, where other local users can read " +
+      "it. The key is now redacted from the process list. Set " +
+      "TWENTY_FIRST_API_KEY or API_KEY_21ST instead, and remove it from the " +
+      "command line.",
   );
 }
-
-function stripQuotes(v: string): string {
-  const t = v.trim();
-  if (
-    (t.startsWith('"') && t.endsWith('"')) ||
-    (t.startsWith("'") && t.endsWith("'"))
-  ) {
-    return t.slice(1, -1);
-  }
-  return t;
-}
-
-const apiKey = resolveApiKey();
 const endpoint = process.env.MCP_URL_21ST || DEFAULT_ENDPOINT;
 
 // stderr only - stdout is the JSON-RPC channel.
@@ -81,7 +45,9 @@ console.error(
 if (!apiKey) {
   console.error(
     "No API key found. Old Magic keys were reset - get a fresh key at https://21st.dev/mcp " +
-      'and pass it as API_KEY="..." (or env TWENTY_FIRST_API_KEY / API_KEY_21ST).',
+      "and set it as the TWENTY_FIRST_API_KEY or API_KEY_21ST environment variable. " +
+      'The old API_KEY="..." command-line form still works, but other local users ' +
+      "can read the key there.",
   );
 }
 
